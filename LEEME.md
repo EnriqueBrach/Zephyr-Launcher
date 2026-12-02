@@ -1,68 +1,58 @@
-# Zephyr Launcher 1.0.0 — Parche 7
+<div align="center">
 
-Launcher Android desde cero (Kotlin, sin AndroidX, sin permiso de INTERNET, sin ads ni analíticas).
-Paquete: `com.launcher.zephyr` · versionName `1.0.0` · versionCode `8` · APK release ≈ **447 KB**.
+<img src="docs/icon.svg" width="112" height="112" alt="El logotipo de Zephyr: una Z de tres hojas verde oscuro sobre turquesa claro">
 
-## Qué cambia en el Parche 7
+# Zephyr Launcher
 
-**El tirón del cajón, para de verdad.** Con el Parche 6 las etiquetas ya iban en memoria, pero al
-deslizar rápido el cajón seguía tirando, y el diagnóstico exacto (confirmado revisando el código)
-fue este: aunque el icono ya estuviera en la caché, el enlace de cada fila volvía a llamar al método
-que resuelve iconos (`icon` → `baseIcon`) en el hilo principal, y ese método **no devuelve la caché
-directamente** — la consulta otra vez dentro del propio resolutor. Si entre las dos consultas el
-prefetch del propio cajón (que llena la caché hasta su tope justo a mitad del deslizamiento)
-desalojaba la entrada recién consultada, el resolutor caía en su cuerpo de decodificación: resuelve
-el icono dinámico y decodifica el bitmap del disco, **en el hilo principal, fila tras fila**. Arreglado
-como se pidió:
+**Un launcher completo en menos de medio megabyte.**<br>
+Cuadrículas, gestos, paquetes de iconos, widgets y búsqueda inteligente, sin librerías y sin acceso a internet.
 
-1. **La caché se usa directamente, sin llamar a ese método**: `iconLater` e `iconIfCached` hacen UNA
-   consulta a la caché de memoria y dibujan exactamente lo que les devolvió, mire la caché quien la
-   mire después. El resolutor (`icon` / `baseIcon`) queda como método exclusivo del worker: ningún
-   enlace puede volver a caer en una decodificación del hilo principal, ni siquiera por carrera.
-2. **La carga en segundo plano no se repite**: cada decodificación en curso queda anotada por clave
-   (`inFlight`); una fila que reaparece mientras su icono aún carga se apunta a la espera y dibuja
-   cuando el worker la tiene, en vez de encolar la misma decodificación otra vez. `prefetchIcons`
-   tampoco encola dos veces la misma pantalla (un deslizamiento la pedía una vez por fila) y el
-   calentamiento del cajón (`warmDrawer`) pasa por el mismo desduplicador. El loader de un solo hilo
-   ejecuta cada icono una vez: los iconos llegan antes y el deslizamiento no espera trabajo que ya
-   pidió.
-3. **Sin regresar nada de lo del Parche 6**: etiquetas 100 % en memoria en el hilo principal, un
-   solo refresco del cajón cuando todas las etiquetas están calentadas (`awaitLabels`), y todo lo
-   del Parche 5 en pie (guardián de arranque que se resetea solo tras tres arranques fallidos
-   conservando los backups automáticos, importación de backups de Vulcan, home inicial minimalista,
-   barra de búsqueda plana, flecha del dock activada y más usadas desactivadas de fábrica).
-4. **Ligero y probado**: `versionCode` 8 (instala encima del Parche 6 sin borrar nada, misma firma)
-   y **232 tests unitarios en verde**.
+### Descarga de 0,44 MB · 0 librerías de terceros · 0 permisos de red
 
-## Cómo compilar
+[![GitHub release](https://img.shields.io/github/v/release/EnriqueBrach/Zephyr-Launcher)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/EnriqueBrach/Zephyr-Launcher/total)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases)
+[![Stars](https://img.shields.io/github/stars/EnriqueBrach/Zephyr-Launcher)](https://github.com/EnriqueBrach/Zephyr-Launcher/stargazers)
+[![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](docs/GUIDE.md#install)
+[![Sin permiso de internet](https://img.shields.io/badge/permiso%20de%20internet-ninguno-2A2A28)](docs/PERMISSIONS.md)
+[![License: Zephyr License](https://img.shields.io/badge/license-Zephyr%20License-blue.svg)](LICENSE)
 
-Requisitos: JDK 17 o superior, Android SDK con `platforms;android-36` y `build-tools;36.0.0`.
+[Read in English](README.md)
 
-```sh
-# 1) crea local.properties con la ruta de tu SDK
-echo "sdk.dir=/ruta/a/tu/android-sdk" > local.properties
+</div>
 
-# 2) compila el APK release firmado (usa keystore.properties)
-./gradlew --no-daemon testDebugUnitTest assembleRelease
-# APK: app/build/outputs/apk/release/app-release.apk
-```
+## Características
 
-Con Android Studio: abre esta carpeta, deja que sincronice y usa Build → Generate Signed APK si prefieres otra firma; para usar la firma incluida basta `assembleRelease`.
+- **Tu diseño:** cuadrículas de hasta 12×12, hasta 9 páginas con efectos de transición, widgets que puedes cambiar de tamaño, apilar o superponer, un dock con sus propias páginas que puedes ocultar y bloqueo de diseño.
+- **Cajón de aplicaciones:** cuadrícula vertical, lista o páginas horizontales, con búsqueda, pestañas, carpetas, favoritos, fila de uso frecuente y aplicaciones ocultas. Los iconos se precargan fuera del hilo principal, así el desplazamiento es fluido incluso en teléfonos lentos.
+- **Búsqueda más inteligente:** perdona errores de escritura, busca por iniciales, encuentra accesos directos, ajustes y contactos, hace sumas y conversiones de unidades, pone temporizadores y alarmas.
+- **Gestos:** deslizar, doble toque, pellizcar o deslizar y girar con dos dedos para abrir aplicaciones, accesos directos, notificaciones, la linterna o el bloqueo de pantalla.
+- **Tu estilo:** paquetes de iconos, iconos temáticos, formas, iconos y etiquetas personalizados, vista previa de carpetas, animaciones de lanzamiento de aplicaciones, modo nocturno programado. Superficies planas y opacas con los acentos verde hoja de Zephyr — sin cristal, sin desenfoque.
+- **Insignias de notificación:** puntos, contadores o la propia imagen de la notificación en los iconos de las aplicaciones.
+- **Página Ahora:** fecha, música, próximos eventos, contactos favoritos y tarjetas propias.
+- **Importación y copias de seguridad:** trae tu pantalla de inicio, cajón de aplicaciones, gestos y forma de iconos desde Nova, Lawnchair u Octopi, y guarda toda tu configuración en un archivo `zephyr-backup-*.json`.
+- **Privado por diseño:** sin permiso de internet, sin anuncios, sin analíticas. [Para qué sirve cada permiso](docs/PERMISSIONS.md).
 
-## Firma incluida
+## Capturas
 
-- `zephyr-release.jks` + `keystore.properties` (storeFile, alias y contraseñas están dentro de `keystore.properties`).
-- **Guárdalos**: la misma firma es obligatoria para instalar futuras actualizaciones encima de esta.
-- Certificado: CN=Enrique Brach · SHA-256 `fca6928a9722b62af5db71701d583a55aa61ed83fa465943a01c7ce05d2858d1`.
+| Pantalla de inicio | Ajustes | Ajustes |
+|---|---|---|
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="270" alt="Pantalla de inicio de Zephyr"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="270" alt="Ajustes de Zephyr"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="270" alt="Ajustes de Zephyr, sección Launcher"> |
 
-## Estructura
+## Instalación
 
-- `app/src/main/java/com/launcher/zephyr/` — todo el launcher en Kotlin (vistas construidas en código, sin XML de layouts).
-- `app/src/main/res/` — icono (XML adaptativo + monocromo), strings en inglés y español, temas.
-- `app/src/test/` — tests unitarios (todos en verde en esta versión).
-- `docs/` — arquitectura, guía, permisos, esquema de backups (`docs/schema/zephyr-backup-2.json`).
-- `tools/` — herramientas de rendimiento y pruebas de interfaz.
+Descarga el APK más reciente en [Releases](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest) (Android 8+), instálalo y pulsa **Inicio** y elige **Zephyr → Siempre**. ¿Vienes de otro launcher? Mira la [guía](docs/GUIDE.md#coming-from-another-launcher).
 
-## Nota sobre Sketchware Pro
+## Más información
 
-El archivo `ZephyrLauncher_1.0.0_Patch7.swb` (entregado aparte) importa en Sketchware Pro la **plantilla del proyecto**: nombre "Zephyr Launcher", paquete `com.launcher.zephyr`, versión 1.0.0 (código 8) e icono turquesa de hojas. El launcher nativo completo (43 archivos Kotlin con vistas propias, sin AndroidX) no se puede representar en el sistema de bloques de Sketchware; para el código completo usa este ZIP con Android Studio o la línea de comandos.
+- [Guía](docs/GUIDE.md): opciones de instalación, importación desde otro launcher, qué no hace Zephyr
+- [Privacidad y permisos](docs/PERMISSIONS.md)
+- [Compilar desde el código](docs/BUILDING.md) y [arquitectura](docs/ARCHITECTURE.md)
+- [Traducción](docs/TRANSLATING.md)
+
+## Créditos
+
+Zephyr está construido a partir de [Vulcan Launcher](https://github.com/krishnanunnir/vulcan-launcher) de Krishnanunni, bajo la licencia MIT. Creado y mantenido por [Enrique Brach](https://github.com/EnriqueBrach).
+
+## Licencia
+
+[Licencia de Zephyr Launcher](LICENSE). Puedes ver el código y compartir la aplicación tal cual, dando crédito a Enrique Brach, pero no puedes modificarla. El código derivado de Vulcan Launcher sigue bajo la licencia MIT (ver LICENSE).
