@@ -51,8 +51,8 @@ Descarga el APK más reciente en [Releases](https://github.com/EnriqueBrach/Zeph
 
 ## Créditos
 
-Zephyr está construido a partir de [Vulcan Launcher](https://github.com/krishnanunnir/vulcan-launcher) de Krishnanunni, bajo la licencia MIT. Creado y mantenido por [Enrique Brach](https://github.com/EnriqueBrach).
+Creado y mantenido por [Enrique Brach](https://github.com/EnriqueBrach).
 
 ## Licencia
 
-[Licencia de Zephyr Launcher](LICENSE). Puedes ver el código y compartir la aplicación tal cual, dando crédito a Enrique Brach, pero no puedes modificarla. El código derivado de Vulcan Launcher sigue bajo la licencia MIT (ver LICENSE).
+[Licencia de Zephyr Launcher](LICENSE). Puedes ver el código y compartir la aplicación tal cual, dando crédito a Enrique Brach, pero no puedes modificarla. Partes del código siguen bajo la licencia MIT (ver LICENSE).
