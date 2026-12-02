@@ -1,3 +1,30 @@
+Zephyr Launcher License
+
+Copyright (c) 2026 Enrique Brach
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to view
+the source code, to use the Software, and to share and publish unmodified
+copies of the Software (including the compiled application), provided that:
+
+- You give credit to Enrique Brach as the creator of Zephyr Launcher and
+  include a link to https://github.com/EnriqueBrach/Zephyr-Launcher, and
+- You do not modify the Software, and you do not publish, distribute or
+  share modified copies or derivative works of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Parts of this software are derived from Vulcan Launcher and remain under
+their original license:
+
 MIT License
 
 Copyright (c) 2026 Krishnanunni R
