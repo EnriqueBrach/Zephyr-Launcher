@@ -14,7 +14,7 @@ Grids, gestures, icon packs, widgets and smart search, with no libraries and no 
 [![Stars](https://img.shields.io/github/stars/EnriqueBrach/Zephyr-Launcher)](https://github.com/EnriqueBrach/Zephyr-Launcher/stargazers)
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](docs/GUIDE.md#install)
 [![No internet permission](https://img.shields.io/badge/internet%20permission-none-2A2A28)](docs/PERMISSIONS.md)
-[![License: MIT](LICENSE)](LICENSE)
+[![License: Zephyr License](https://img.shields.io/badge/license-Zephyr%20License-blue.svg)](LICENSE)
 
 </div>
 
@@ -53,4 +53,4 @@ Zephyr is built from [Vulcan Launcher](https://github.com/krishnanunnir/vulcan-l
 
 ## License
 
-[MIT](LICENSE). Created by Enrique Brach.
+[Zephyr Launcher License](LICENSE). You may view the code and share the app as it is, with credit to Enrique Brach, but you may not modify it. Code derived from Vulcan Launcher remains under the MIT license (see LICENSE).
