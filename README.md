@@ -46,6 +46,7 @@ Download the latest APK from [Releases](https://github.com/EnriqueBrach/Zephyr-L
 - [Privacy and permissions](docs/PERMISSIONS.md)
 - [Building from source](docs/BUILDING.md) and [architecture](docs/ARCHITECTURE.md)
 - [Translating](docs/TRANSLATING.md)
+- [LEEME.md](LEEME.md): this README in Spanish
 
 ## Credits
 
