@@ -13,9 +13,14 @@ Everything you need on your home screen — grids, gestures, icon packs, widgets
 [![APK size](https://img.shields.io/badge/APK-0.44%20MB-4E8F3A)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest)
 [![Third-party libraries](https://img.shields.io/badge/third--party%20libraries-0-4E8F3A)](https://github.com/EnriqueBrach/Zephyr-Launcher)
 [![No internet permission](https://img.shields.io/badge/internet%20permission-none-2A2A28)](#why-zephyr)
-[![License: Zephyr License](https://img.shields.io/badge/license-Zephyr%20License-blue.svg)](LICENSE)
 
 </div>
+
+## Screenshots
+
+| Home screen | Settings |
+|---|---|
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="270" alt="Zephyr home screen"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="270" alt="Zephyr settings"> |
 
 ## Why Zephyr
 
@@ -23,12 +28,6 @@ Most launchers keep getting bigger: more permissions, more tracking, more stuff 
 
 > [!NOTE]
 > Zephyr can't reach the internet at all — the app doesn't even ask for network permission, so there's nothing tracking you and nothing to leak.
-
-## Screenshots
-
-| Home screen | Settings |
-|---|---|
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="270" alt="Zephyr home screen"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="270" alt="Zephyr settings"> |
 
 ## Get started in 30 seconds
 
@@ -53,9 +52,13 @@ That's all there is to it. No account, no setup, no internet.
 ## Learn more
 
 <p align="center">
-  <a href="https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest"><img src="https://img.shields.io/badge/Download-latest%20APK-4E8F3A?logo=android&logoColor=white" alt="Download the latest APK"></a>
-  <a href="LEEME.md"><img src="https://img.shields.io/badge/LEEME-en%20espa%C3%B1ol-2A2A28" alt="Read this README in Spanish"></a>
-  <a href="DESIGN.md"><img src="https://img.shields.io/badge/Design-notes-2A2A28" alt="Design notes"></a>
+  <a href="https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest">Releases</a>
+  &nbsp;·&nbsp;
+  <a href="LEEME.md">LEEME</a>
+  &nbsp;·&nbsp;
+  <a href="DESIGN.md">Design notes</a>
+  &nbsp;·&nbsp;
+  <a href="LICENSE">License</a>
 </p>
 
 ## Credits
