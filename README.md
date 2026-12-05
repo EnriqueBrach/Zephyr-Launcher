@@ -1,6 +1,6 @@
 <div align="center">
 
-# <img src="docs/icon.svg" width="40" height="40" alt="The Zephyr logo: a Z of three dark green leaves on light turquoise"> Zephyr Launcher
+<img src="docs/banner.png" width="720" alt="Zephyr Launcher">
 
 **A full home screen in half a megabyte.**
 
