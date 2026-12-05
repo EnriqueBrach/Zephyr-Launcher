@@ -6,12 +6,12 @@
 
 Grids, gestures, icon packs, widgets and smart search — with no libraries and no internet access.
 
-### 0.44 MB download · 0 third-party libraries · 0 network permissions
-
 [![GitHub release](https://img.shields.io/github/v/release/EnriqueBrach/Zephyr-Launcher)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/EnriqueBrach/Zephyr-Launcher/total)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases)
 [![Stars](https://img.shields.io/github/stars/EnriqueBrach/Zephyr-Launcher)](https://github.com/EnriqueBrach/Zephyr-Launcher/stargazers)
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest)
+[![APK size](https://img.shields.io/badge/APK-0.44%20MB-4E8F3A)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest)
+[![Third-party libraries](https://img.shields.io/badge/third--party%20libraries-0-4E8F3A)](https://github.com/EnriqueBrach/Zephyr-Launcher)
 [![No internet permission](https://img.shields.io/badge/internet%20permission-none-2A2A28)](#why-zephyr)
 [![License: Zephyr License](https://img.shields.io/badge/license-Zephyr%20License-blue.svg)](LICENSE)
 
