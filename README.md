@@ -54,8 +54,6 @@ That's all there is to it. No account, no setup, no internet.
 <p align="center">
   <a href="https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest">Releases</a>
   &nbsp;·&nbsp;
-  <a href="LEEME.md">LEEME</a>
-  &nbsp;·&nbsp;
   <a href="DESIGN.md">Design notes</a>
   &nbsp;·&nbsp;
   <a href="LICENSE">License</a>
