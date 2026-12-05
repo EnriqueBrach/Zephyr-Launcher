@@ -52,10 +52,11 @@ That's all there is to it. No account, no setup, no internet.
 
 ## Learn more
 
-- [Releases](https://github.com/EnriqueBrach/Zephyr-Launcher/releases): download the latest APK
-- [LEEME.md](LEEME.md): this README in Spanish
-- [Design notes](DESIGN.md): the look Zephyr is built around
-- [License](LICENSE)
+<p align="center">
+  <a href="https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest"><img src="https://img.shields.io/badge/Download-latest%20APK-4E8F3A?logo=android&logoColor=white" alt="Download the latest APK"></a>
+  <a href="LEEME.md"><img src="https://img.shields.io/badge/LEEME-en%20espa%C3%B1ol-2A2A28" alt="Read this README in Spanish"></a>
+  <a href="DESIGN.md"><img src="https://img.shields.io/badge/Design-notes-2A2A28" alt="Design notes"></a>
+</p>
 
 ## Credits
 
