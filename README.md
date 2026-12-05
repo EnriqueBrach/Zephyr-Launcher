@@ -18,11 +18,9 @@ Everything you need on your home screen — grids, gestures, icon packs, widgets
 
 ## Screenshots
 
-| Welcome | Home screen |
+| Home screen | Settings |
 |---|---|
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="270" alt="Zephyr welcome screen"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="270" alt="Zephyr home screen"> |
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="270" alt="Zephyr settings"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="270" alt="Make Zephyr your home screen"> |
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="270" alt="Zephyr backup and restore"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="270" alt="Zephyr permissions"> |
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="270" alt="Zephyr home screen"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="270" alt="Zephyr settings"> |
 
 ## Why Zephyr
 
