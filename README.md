@@ -16,7 +16,6 @@ Grids, gestures, icon packs, widgets and smart search — with no libraries and 
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest)
 [![No internet permission](https://img.shields.io/badge/internet%20permission-none-2A2A28)](#why-zephyr)
 [![License: Zephyr License](https://img.shields.io/badge/license-Zephyr%20License-blue.svg)](LICENSE)
-[![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 
 </div>
 
@@ -36,7 +35,7 @@ Most launchers keep growing: more megabytes, more permissions, more tracking. Ze
 ## Get started in 30 seconds
 
 1. Download the latest APK from [Releases](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest) (Android 8 or newer).
-2. Install it — or sideload it with `adb install zephyr-launcher.apk`.
+2. Install it.
 3. Press **Home** and pick **Zephyr → Always**.
 
 That's it. No account, no setup, no internet.
