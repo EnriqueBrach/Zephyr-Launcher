@@ -2,7 +2,7 @@
 
 Todos los cambios notables de Zephyr Launcher.
 
-## [1.1.1] — 2026-12-10
+## 1.1.1
 
 Tres variantes, un solo número de versión:
 
@@ -26,7 +26,6 @@ Ninguna variante pide permiso de internet. Verificado desde los tres APK.
 
 ### Zephyr Lite 1.1.1 (código 15)
 
-- `REQUEST_DELETE_PACKAGES`: desinstalar ahora responde en Android 9 y versiones nuevas.
 - El primer cuadro del cajón se pinta completo.
 - Sigue siendo la edición antigua: abre donde la moderna ya no se instala (Android mínimo 4.0).
 
