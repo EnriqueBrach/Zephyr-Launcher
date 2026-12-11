@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The brand in one flat piece: the mint plate with the art at the adaptive icon's own scale,
+     corners rounded the way launchers mask. The welcome, the settings hero and the dialogs draw
+     THIS — never the raw adaptive layers, which every skin renders its own way (a black slab,
+     a square, a white-rimmed one). One vector, one look. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#7FD6B4"
+        android:pathData="M26,0h56a26,26 0 0 1 26,26v56a26,26 0 0 1 -26,26h-56a26,26 0 0 1 -26,-26v-56a26,26 0 0 1 26,-26z" />
+    <!-- The leaf Z of the main edition, at the foreground's own scale. -->
+    <group
+        android:scaleX="1.18"
+        android:scaleY="1.18"
+        android:pivotX="54"
+        android:pivotY="54">
+        <path
+            android:fillColor="#1B7A45"
+            android:pathData="M74,36 C68,40 46,51.5 34,72 C42,69 67,52 74,36 Z" />
+        <path
+            android:fillColor="#267E4B"
+            android:pathData="M34,36 C41,28.8 59,28.2 74,36 C59,43.8 41,43.2 34,36 Z" />
+        <path
+            android:fillColor="#14603A"
+            android:pathData="M34,72 C41,80.2 59,80.8 74,72 C59,64.2 41,63.8 34,72 Z" />
+        <path
+            android:strokeColor="#103B26"
+            android:strokeAlpha="0.35"
+            android:strokeWidth="0.9" android:strokeLineCap="round"
+            android:pathData="M41,35.7 Q54,34.2 67,36.2" />
+        <path
+            android:strokeColor="#103B26"
+            android:strokeAlpha="0.35"
+            android:strokeWidth="0.9" android:strokeLineCap="round"
+            android:pathData="M66.5,41.8 Q54,53.6 40.5,66.4" />
+        <path
+            android:strokeColor="#103B26"
+            android:strokeAlpha="0.35"
+            android:strokeWidth="0.9" android:strokeLineCap="round"
+            android:pathData="M41,71.8 Q54,73.4 67,72.2" />
+    </group>
+</vector>

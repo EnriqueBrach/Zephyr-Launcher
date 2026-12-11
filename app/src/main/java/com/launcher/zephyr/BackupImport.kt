@@ -195,7 +195,7 @@ const val MAX_IMPORT_ROWS = 5000
 
 /** A launcher backup's files by base name (no path from the archive is ever used), only those a format reads. */
 class BackupArchive(val files: Map<String, ByteArray>,
-    /** Not a zip but a JSON text: a Zephyr or Vulcan backup picked here. */ val isJson: Boolean = false,
+    /** Not a zip but a JSON text: a Zephyr or legacy-launcher backup picked here. */ val isJson: Boolean = false,
     /** The whole JSON text, kept when [isJson] (readArchive caps it like every file). */ val json: String = "") {
     operator fun get(name: String) = files[name]
     operator fun contains(name: String) = name in files
@@ -216,7 +216,7 @@ fun readArchive(input: InputStream, tooLarge: String): BackupArchive {
     buffered.mark(64)
     val head = ByteArray(64).let { it.copyOf(maxOf(0, buffered.read(it))) }
     buffered.reset()
-    // A JSON text (a Zephyr or Vulcan backup): kept whole, within the same cap as any archive entry.
+    // A JSON text (a Zephyr or legacy-launcher backup): kept whole, within the same cap as any archive entry.
     if (head.decodeToString().trimStart().startsWith("{"))
         return BackupArchive(emptyMap(), isJson = true, json = buffered.readAtMost(MAX_BACKUP_BYTES, tooLarge).decodeToString())
     val files = LinkedHashMap<String, ByteArray>()
@@ -291,7 +291,7 @@ interface BackupFormat {
 /** In order: the first that matches reads the file (favorites databases are last, as other formats hold one too). */
 val BACKUP_FORMATS = listOf<BackupFormat>(InfoPbFormat, JsonTablesFormat, NovaFormat, Launcher3Format)
 
-/** The launchers Zephyr imports from, for the user: "Lawnchair, Nova, Octopi or Vulcan". */
+/** The launchers Zephyr imports from, for the user: the names each backup format carries. */
 fun Context.importLaunchers(): String {
     val names = (BACKUP_FORMATS.filter { it.listed }.map { getString(it.name) } + getString(R.string.format_vulcan)).sorted()
     return if (names.size < 2) names.joinToString() else getString(R.string.list_or, names.dropLast(1).joinToString(", "), names.last())
@@ -304,7 +304,7 @@ fun Context.withLaunchers(text: Int): String = getString(text, importLaunchers()
 fun readLauncherBackup(context: Context, uri: Uri): ImportedBackup {
     val archive = context.contentResolver.openInputStream(uri)!!.use { readArchive(it, context.getString(R.string.backup_too_large)) }
     if (archive.isJson) {
-        // A JSON picked on "import": Zephyr's own (its restore flow says so) — or Vulcan's, which is the same
+        // A JSON picked on "import": Zephyr's own (its restore flow says so) — or the legacy one, which is the same
         // readable shape under the older name (patch 4), and comes over here like any other launcher's.
         val format = runCatching { org.json.JSONObject(archive.json).optString("format") }.getOrDefault("")
         if (format == "vulcan-backup-1" || format == "vulcan-backup-2") return vulcanBackupImport(context, archive.json)
@@ -321,7 +321,7 @@ fun readLauncherBackup(context: Context, uri: Uri): ImportedBackup {
 }
 
 /**
- * A Vulcan backup, read for the import's review: the same readable shape Zephyr writes (vulcan-backup-1/2), so
+ * A legacy backup, read for the import's review: the same readable shape Zephyr writes (vulcan-backup-1/2), so
  * [decodeBackup] reads it; what it holds becomes what any launcher's import shows — the layout, the grid settings
  * and the drawer (tabs and folders, hidden apps, the names the user gave apps).
  */

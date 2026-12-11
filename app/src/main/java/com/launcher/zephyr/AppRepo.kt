@@ -73,9 +73,21 @@ class AppRepo(private val context: Context, private val store: Store, private va
     /** The packages whose icon shows today's date. */
     val datedPackages get() = dateIcons.keys.map { it.substringBefore('/') }.distinct()
 
-    /** Patch 3: labels held in memory, filled by [prefetchLabels] on the worker thread, so sorting the drawer never
-     *  opens an app's APK on the UI thread. A string per app: a few kilobytes for a hundred apps, not a megabyte. */
-    private val labels = java.util.concurrent.ConcurrentHashMap<String, String>()
+    companion object {
+        // Zephyr 1.1.1: labels and decoded icons are shared by every AppRepo in the process, so the boot warm-up
+        // (BootWarm, on the boot broadcast) fills them once and home's own repo opens with the drawer already in
+        // memory — one decode per icon per boot, not one per repo. Both are bounded and thread-safe.
+        /** Patch 3: labels held in memory, filled by [prefetchLabels] on the worker thread, so sorting the drawer never
+         *  opens an app's APK on the UI thread. A string per app: a few kilobytes for a hundred apps, not a megabyte. */
+        private val labels = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+        /** Each label already in search form ("Wi-Fi" → "wifi"), warmed alongside [labels]: a keystroke then
+         *  scores every app against a ready string instead of normalizing every label again. */
+        private val searchForms = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+        /** Memory's icon cache (LruCache locks internally), shared with the boot warm-up like [labels]. */
+        private val iconCache = android.util.LruCache<String, Drawable>(iconCacheCapacity(Runtime.getRuntime().maxMemory()))
+    }
 
     /** Warms labels off the UI thread, in batches: an icon a drawer bind asks for gets through between
      *  two batches instead of waiting behind the whole list. */
@@ -83,7 +95,7 @@ class AppRepo(private val context: Context, private val store: Store, private va
         val missing = apps.filter { !labels.containsKey(it.key) }
         if (missing.isEmpty()) return
         fun step(from: Int) {
-            iconLoader.execute {
+            labelLoader.execute {
                 val end = minOf(from + 16, missing.size)
                 for (i in from until end) runCatching { val a = missing[i]; if (!labels.containsKey(a.key)) labels[a.key] = label(a) }
                 if (end < missing.size) step(end)
@@ -93,17 +105,29 @@ class AppRepo(private val context: Context, private val store: Store, private va
     }
 
     /** Drops held labels: a package change, a rename or a restore invalidates them, and [prefetchLabels] fills them again. */
-    private fun forgetLabels(keys: Collection<String>) { keys.forEach(labels::remove) }
+    private fun forgetLabels(keys: Collection<String>) {
+        keys.forEach(labels::remove)
+        keys.forEach(searchForms::remove)
+    }
 
     var apps = mapOf<String, App>()
         private set
     var customs = JSONObject()
         private set
-    /** Bounded and thread-safe (LruCache locks internally), so prefetch can fill it off the UI thread. */
-    private val iconCache = android.util.LruCache<String, Drawable>(iconCacheCapacity(Runtime.getRuntime().maxMemory()))
     private val iconLoader = java.util.concurrent.Executors.newSingleThreadExecutor()
+
+    /** Labels warm on their own single thread: a batch never queues behind icon decodes, so "labels ready"
+     *  lands in fractions of a second even with a cold cache — the wait that used to hold the drawer with a
+     *  blank grid (or, worse, the stand-in list the real names then re-sorted in front of the user). */
+    private val labelLoader = java.util.concurrent.Executors.newSingleThreadExecutor()
     /** Icons and labels kept on disk across starts, so loading them doesn't open every app's APK. Set with [icons]. */
     private lateinit var appCache: AppCache
+    /** The slow full-device scans (the date-icon sweep reads every app's meta-data) run on their own
+     *  thread: they used to queue on the icon loader AHEAD of the drawer's first decodes, and a cold
+     *  start spent its first seconds scanning while the first screen waited — the "icons appear
+     *  seconds later" the user felt. HiOS/Launcher3 keep the same division: the heavy passes of
+     *  LoaderTask never block an icon bind. */
+    private val slowScan = java.util.concurrent.Executors.newSingleThreadExecutor()
 
     // ---------------------------------------------------------------------------------------------
     // Icons off the UI thread — the API every surface binds through.
@@ -156,7 +180,10 @@ class AppRepo(private val context: Context, private val store: Store, private va
             val d = runCatching { baseIcon(a) }.getOrNull()
             inFlight.remove(a.key)
             val joined = waiters.remove(a.key).orEmpty()
-            if (d != null && joined.isNotEmpty()) ui.post { joined.forEach { runCatching { it(shown(a, d)) } } }
+            if (d != null) ui.post {
+                joined.forEach { runCatching { it(shown(a, d)) } }
+                checkIconWaits() // whole-set waits (the drawer's icon gate) see this landing
+            }
         }
     }
 
@@ -181,7 +208,10 @@ class AppRepo(private val context: Context, private val store: Store, private va
      * while the warming is under way gets through between batches instead of waiting behind all of them.
      */
     fun warmDrawer(cols: Int, rows: Int, locale: java.util.Locale = java.util.Locale.getDefault()) {
-        val n = (cols * rows * 2).coerceAtLeast(32)
+        // Patch 8: warm everything the cache can hold, not just two screens — the drawer's first swipes then
+        // draw wholly from memory even with a hundred apps. Still bounded by the cache: warming past what
+        // fits would evict the list's beginning to hold its end.
+        val n = maxOf((cols * rows * 2).coerceAtLeast(32), iconCacheCapacity(Runtime.getRuntime().maxMemory()))
         fun step(start: Int) {
             iconLoader.execute {
                 val list = apps.values.toMutableList().apply { sortWith(compareBy(labelOrder(locale)) { label(it) }) }
@@ -192,6 +222,29 @@ class AppRepo(private val context: Context, private val store: Store, private va
             }
         }
         step(0)
+    }
+
+    /** Whether every icon of [apps] is already in memory, so a surface binds them with no blanks. */
+    fun iconsReady(apps: Collection<App>) = apps.all { iconCache.get(it.key) != null }
+
+    /** One [awaitIcons] wait: the keys it is missing, and the body to run when the last of them lands. */
+    private class IconWait(val keys: Set<String>, val body: () -> Unit)
+    private val iconWaits = java.util.concurrent.CopyOnWriteArrayList<IconWait>()
+
+    /** Runs [body] on the UI thread once every icon of [apps] is in memory — at once when they are — or after
+     *  [ms] at the latest, so a surface that waits to show itself finished is never held by one slow decode. */
+    fun awaitIcons(apps: Collection<App>, ms: Long, body: () -> Unit) {
+        val keys = apps.map { it.key }.toSet()
+        if (keys.all { iconCache.get(it) != null }) { body(); return }
+        val wait = IconWait(keys, body)
+        iconWaits.add(wait)
+        ui.postDelayed({ if (iconWaits.remove(wait)) body() }, ms)
+    }
+
+    /** Whole-set waits whose icons have all landed; called on the UI thread as each icon lands. */
+    private fun checkIconWaits() {
+        iconWaits.filter { it.keys.all { k -> iconCache.get(k) != null } }
+            .forEach { if (iconWaits.remove(it)) it.body() }
     }
 
     fun serial(user: UserHandle) = um.getSerialNumberForUser(user)
@@ -216,6 +269,7 @@ class AppRepo(private val context: Context, private val store: Store, private va
         if (changed == null) {
             // Held icons stay good unless their style or a custom icon (a restored backup) changed.
             if (restyled || customs.toString() != customsWere) iconCache.evictAll()
+            if (customs.toString() != customsWere) searchForms.clear() // a rename's form, recomputed with its new name
             restyled = false
             appCache.keepOnly(apps.keys)
             // Patch 3: the date-icon scan (a queryIntentActivities over every app) never runs on the UI thread —
@@ -227,20 +281,22 @@ class AppRepo(private val context: Context, private val store: Store, private va
         warmAllLabels()
     }
 
-    /** Warms every label on the worker thread, in small batches so icon work gets through between them; done,
-     *  it marks [labelsWarm] and answers [awaitLabels]. */
+    /** Warms every label in ONE worker pass. The label loader has its own thread, so the 16-per-batch
+     *  split bought nothing: one pass lands once, [labelsWarm] turns true as soon as the app cache —
+     *  Zephyr's own app_icons.db, like Launcher3's — has answered for every app, and home and the
+     *  drawer draw real names from their first frame. No stand-in list for the real one to re-sort
+     *  in front of the user after another launcher's process kill. */
     fun warmAllLabels() {
         val list = apps.values.toList()
         labelsWarm = false
         if (list.isEmpty()) { labelsWarm = true; answerLabelWaiters(); return }
-        fun step(from: Int) {
-            iconLoader.execute {
-                val end = minOf(from + 16, list.size)
-                for (i in from until end) { val a = list[i]; if (!labels.containsKey(a.key)) runCatching { labels[a.key] = label(a) } }
-                if (end < list.size) step(end) else { labelsWarm = true; answerLabelWaiters() }
+        labelLoader.execute {
+            for (a in list) if (!labels.containsKey(a.key)) runCatching {
+                val l = label(a); labels[a.key] = l; searchForms[a.key] = searchForm(l)
             }
+            labelsWarm = true
+            answerLabelWaiters()
         }
-        step(0)
     }
 
     /**
@@ -272,6 +328,10 @@ class AppRepo(private val context: Context, private val store: Store, private va
         if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) return a.pkg
         return appCache.label(a).also { labels[a.key] = it }
     }
+
+    /** [a]'s label already in search form ([searchForm]): the drawer's keystroke scoring reads it instead of
+     *  normalizing every label again — the warm pass fills it alongside [labels], a miss computes it here. */
+    fun searchFormOf(a: App): String = searchForms[a.key] ?: searchForm(label(a)).also { searchForms[a.key] = it }
 
     /** Whether every label of the current [apps] is in memory; [loadApps] resets it, [warmAllLabels] sets it. */
     @Volatile var labelsWarm = false
@@ -343,7 +403,7 @@ class AppRepo(private val context: Context, private val store: Store, private va
     /** Computes [dateIcons] on the worker thread; the UI thread never asks every app for its meta-data. */
     private fun requestDateIcons() {
         if (!dateIconsAsked.compareAndSet(false, true)) return
-        iconLoader.execute {
+        slowScan.execute {
             // ponytail: personal profile only (PackageManager sees one user); a work-profile calendar keeps its static icon.
             val m = packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), PackageManager.GET_META_DATA)
                 .mapNotNull { r -> r.activityInfo.let { ai ->

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zephyr patch 2: the themed (monochrome) icon is the leaf Z alone, one ink. The launcher tints it;
+     the colour here only carries the alpha. The old foreground carried the whole ground square too,
+     which drew themed icons as a dark slab — hence this separate leaf-only layer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="1.18"
+        android:scaleY="1.18"
+        android:pivotX="54"
+        android:pivotY="54">
+        <path
+            android:fillColor="#144A2E"
+            android:pathData="M74,36 C68,40 46,51.5 34,72 C42,69 67,52 74,36 Z" />
+        <path
+            android:fillColor="#144A2E"
+            android:pathData="M34,36 C41,28.8 59,28.2 74,36 C59,43.8 41,43.2 34,36 Z" />
+        <path
+            android:fillColor="#144A2E"
+            android:pathData="M34,72 C41,80.2 59,80.8 74,72 C59,64.2 41,63.8 34,72 Z" />
+    </group>
+</vector>

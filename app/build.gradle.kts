@@ -14,8 +14,8 @@ android {
         applicationId = "com.launcher.zephyr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.0.0"
+        versionCode = 12 // build 12: el cajón pinta entero (dos rondas acotadas), el barrido de iconos con fecha corre en su propio hilo, badges al alto
+        versionName = "1.1.1"
         // Patch 2: English and Spanish only. The other five translations were the original codebase's
         // community files; dropping them trims the APK and the installed size for the 25 MB-class devices.
         resourceConfigurations += setOf("en", "es")

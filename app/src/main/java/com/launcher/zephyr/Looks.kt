@@ -174,7 +174,8 @@ val LOOKS = listOf(
     onOff(DRAWER, "showKeyboard", R.string.set_showKeyboard, false),
     onOff(DRAWER, "pullToSearch", R.string.set_pullToSearch, false, R.string.set_pullToSearch_info),
     onOff(DRAWER, "rememberPosition", R.string.set_rememberPosition, false),
-    onOff(DRAWER, "closeAfterLaunch", R.string.set_closeAfterLaunch, true),
+    // Patch 8: off by default — launching an app leaves the drawer (and home) as they were.
+    onOff(DRAWER, "closeAfterLaunch", R.string.set_closeAfterLaunch, false),
     onOff(DRAWER, "fastScroll", R.string.set_fastScroll, true),
     Choice(TABS_GROUP, "tabBar", R.string.set_tabBar, "wrap", listOf("scroll", "wrap"), listOf(R.string.tab_bar_scroll, R.string.tab_bar_wrap)),
     onOff(TABS_GROUP, "keepInAll", R.string.set_keepInAll, true),
@@ -211,7 +212,7 @@ val LOOKS = listOf(
     onOff(LOOK, "themedIcons", R.string.set_themedIcons, false, R.string.set_themedIcons_info),
     onOff(LOOK, "iconShadow", R.string.set_iconShadow, false),
     onOff(LOOK, "wiggle", R.string.set_wiggle, false),
-    Choice(LOOK, "launchAnim", R.string.set_launchAnim, "zoom", listOf("system", "zoom", "reveal", "fade", "slideUp", "slideLeft", "none"), listOf(R.string.launchAnim_system, R.string.launchAnim_zoom, R.string.launchAnim_reveal, R.string.launchAnim_fade, R.string.launchAnim_slideup, R.string.launchAnim_slideleft, R.string.launchAnim_none)),
+    Choice(LOOK, "launchAnim", R.string.set_launchAnim, "system", listOf("system", "zoom", "reveal", "fade", "slideUp", "slideLeft", "none"), listOf(R.string.launchAnim_system, R.string.launchAnim_zoom, R.string.launchAnim_reveal, R.string.launchAnim_fade, R.string.launchAnim_slideup, R.string.launchAnim_slideleft, R.string.launchAnim_none)),
     Choice(LOOK, "accent", R.string.set_accent, "appliance", listOf("appliance", "system", "amoled") + COLOR_VALUES, listOf(R.string.accent_appliance, R.string.color_system, R.string.accent_amoled) + COLOR_NAMES),
     onOff(LOOK, "popupShortcuts", R.string.set_popupShortcuts, true),
     onOff(LOOK, "popupNotifications", R.string.set_popupNotifications, true),
