@@ -20,4 +20,4 @@
 
 <p>Requires Android 8 or newer. Choose Zephyr in Android Settings &gt; Apps &gt; Default apps &gt; Home app. Switch back to another launcher at any time.</p>
 
-<p>Open source under the MIT license. Developer: Enrique Brach.</p>
+<p>Open source under the Zephyr Launcher License: view the code and share unmodified copies with credit to Enrique Brach. Parts derived from Vulcan remain under the MIT license. Developer: Enrique Brach.</p>
