@@ -2,9 +2,11 @@
 
 <img src="docs/banner.png" width="720" alt="Zephyr Launcher">
 
-**A complete launcher, light and fast.**
+# Zephyr Launcher
 
-Everything you need on your home screen — grids, gestures, icon packs, widgets and smart search — in one light, optimized app with no libraries and no internet access.
+**A complete Android home screen — light, fast, and private by design.**
+
+Grids, gestures, icon packs, widgets, and smart search in a lean, zero-dependency launcher with zero third-party libraries and zero network access.
 
 [![GitHub release](https://img.shields.io/github/v/release/EnriqueBrach/Zephyr-Launcher)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/EnriqueBrach/Zephyr-Launcher/total)](https://github.com/EnriqueBrach/Zephyr-Launcher/releases)
@@ -16,53 +18,67 @@ Everything you need on your home screen — grids, gestures, icon packs, widgets
 
 </div>
 
+---
+
 ## Screenshots
 
-| Home screen | Settings |
-|---|---|
+| Home Screen | Settings |
+| :---: | :---: |
 | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="270" alt="Zephyr home screen"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="270" alt="Zephyr settings"> |
+
+---
 
 ## Why Zephyr
 
-Most launchers keep getting bigger: more permissions, more tracking, more stuff running in the background. Zephyr does the opposite. It's a full Android home screen — grids, drawer, gestures, widgets, smart search — that stays light and fast, with no third-party libraries, no ads, no analytics and no internet permission. Everything runs on your phone, and it doesn't need an account.
+Modern launchers routinely trade speed and simplicity for heavy SDKs, background services, telemetry, and broad permissions. Zephyr takes the opposite approach: a full-featured Android home screen that stays compact, responsive, and self-contained.
+
+- **Zero third-party libraries:** Lean footprint with no bloat or external SDK overhead.
+- **No internet permission:** Verified across APKs with no network access requested—nothing to track and nothing to leak.
+- **Local-first & account-free:** Everything stays on your device with no sign-in required, no ads, and no analytics.
 
 > [!NOTE]
-> Zephyr can't reach the internet at all — the app doesn't even ask for network permission, so there's nothing tracking you and nothing to leak.
+> Zephyr cannot reach the internet at all—it does not request network permission, keeping your setup and activity strictly local.
 
-## Get started in 30 seconds
+---
 
-1. Download the latest APK from [Releases](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest) (Android 8 or newer).
-2. Install it.
-3. Press **Home** and pick **Zephyr → Always**.
+## Quick Start
 
-That's all there is to it. No account, no setup, no internet.
+1. Download the latest APK from [Releases](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest) (Android 8.0 / API 26 or newer).
+2. Install the APK on your device.
+3. Press **Home** and select **Zephyr → Always**.
+
+No account setup, no cloud sync, and no network connection needed.
+
+---
 
 ## Features
 
-- **Your layout:** set up your home screen your way — grids up to 12×12, up to 9 pages with transition effects, widgets you can resize, stack or overlap, a dock with pages of its own that you can hide, and a layout lock so nothing moves by accident.
-- **App drawer:** browse your apps however you like — a vertical grid, a list or horizontal pages — with search, tabs, folders, favourites, a frequently used row and hidden apps. Icons load in the background, so scrolling stays smooth even on slower phones.
-- **Smarter search:** search that forgives typos and matches initials. It finds apps, shortcuts, settings and contacts, does sums and unit conversions, and sets timers and alarms for you.
-- **Gestures:** swipe, double-tap, pinch, or swipe and rotate with two fingers to open apps and shortcuts, check notifications, turn on the flashlight or lock the screen.
-- **Your look:** icon packs, themed icons, shapes, custom icons and labels, folder previews, app launch animations, and night mode on a schedule. Flat, opaque surfaces with Zephyr's leaf-green accents — no glass, no blur.
-- **Notification badges:** dots, counts, or the notification's own picture right on the app icon.
-- **Now page:** your date, music, upcoming events, favourite contacts and cards of your own, all in one place.
-- **Import and backups:** coming from Nova, Lawnchair or Octopi? Bring your home screen, app drawer, gestures and icon shape with you, and back up your whole setup to a `zephyr-backup-*.json` file.
-- **Private by design:** no internet permission, no ads, no analytics. Your phone, your data.
+| Area | Capabilities |
+| :--- | :--- |
+| **Layout & Dock** | Grids up to **12×12**, up to **9 pages** with transition effects, resizable/stackable/overlapping widgets, a multi-page dock with optional hiding, and a layout lock to prevent accidental changes. |
+| **App Drawer** | Vertical grid, list, or horizontal pages with search, tabs, folders, favorites, a frequently used row, and hidden apps—backed by background icon loading for smooth scrolling on modest hardware. |
+| **Smart Search** | Typo-tolerant and initial-matching search across apps, shortcuts, settings, and contacts, plus built-in arithmetic, unit conversions, and timer/alarm creation. |
+| **Gestures** | Swipe, double-tap, pinch, or two-finger swipe and rotate to launch apps or shortcuts, open notifications, toggle the flashlight, or lock the screen. |
+| **Visuals & Theming** | Icon packs, themed icons, icon shapes, custom icons and labels, folder previews, launch animations, and scheduled night mode—built around flat, opaque surfaces and leaf-green accents with no glass or blur. |
+| **Notification Badges** | Dot indicators, unread counts, or rich notification imagery directly on app icons. |
+| **Now Page** | A dedicated view bringing together date, media/music, upcoming events, favorite contacts, and custom cards. |
+| **Migration & Backups** | Import layouts, app drawer configuration, gestures, and icon shapes from Nova, Lawnchair, or Octopi, and export full backups to `zephyr-backup-*.json`. |
 
-## Learn more
+---
 
-<p align="center">
-  <a href="https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest">Releases</a>
-  &nbsp;·&nbsp;
-  <a href="DESIGN.md">Design notes</a>
-  &nbsp;·&nbsp;
-  <a href="LICENSE">License</a>
-</p>
+## Documentation & Links
 
-## Credits
+| Resource | Description |
+| :--- | :--- |
+| [Releases](https://github.com/EnriqueBrach/Zephyr-Launcher/releases/latest) | Latest APK builds and release notes |
+| [Design Notes](DESIGN.md) | Architectural and visual design principles |
+| [Changelog](CHANGELOG.md) | Version history and release details |
+| [License](LICENSE) | Usage, distribution, and source terms |
 
-Created and maintained by [Enrique Brach](https://github.com/EnriqueBrach). If Zephyr makes your phone feel faster, consider starring the repo.
+---
 
-## License
+## Credits & License
 
-[Zephyr Launcher License](LICENSE). You may view the code and share the app as it is, with credit to Enrique Brach, but you may not modify it. Parts of the code remain under the MIT license (see LICENSE).
+Created and maintained by **[Enrique Brach](https://github.com/EnriqueBrach)**. If Zephyr makes your home screen faster and cleaner, consider starring the repository.
+
+Licensed under the [Zephyr Launcher License](LICENSE): you may view the code and distribute the app unmodified with attribution to Enrique Brach, while certain portions remain covered by the MIT license as noted in `LICENSE`.
