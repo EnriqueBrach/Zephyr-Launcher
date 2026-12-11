@@ -1,40 +1,40 @@
 # Changelog — Zephyr Launcher
 
-Todos los cambios notables de Zephyr Launcher.
+All notable changes to Zephyr Launcher.
 
 ## 1.1.1
 
-Tres variantes, un solo número de versión:
+Three variants, one version number:
 
-| Variante | Paquete | Código de versión | Android mínimo | Objetivo |
+| Variant | Package | Version code | Min. Android | Target |
 |---|---|---|---|---|
 | Zephyr | `com.launcher.zephyr` | 12 | 8.0 (API 26) | API 36 |
 | Zephyr Lite | `com.launcher.zephyr.lite` | 15 | 4.0 (API 14) | API 36 |
 | Zephyr Turbo | `com.launcher.zephyr.turbo` | 14 | 8.0 (API 26) | API 36 |
 
-Ninguna variante pide permiso de internet. Verificado desde los tres APK.
+No variant asks for internet permission. Verified from the three APKs.
 
-### Zephyr 1.1.1 (código 12)
+### Zephyr 1.1.1 (code 12)
 
-- Se corrigió un cierre inesperado al mantener pulsadas aplicaciones en el cajón.
-- Cambiar un ajuste ya no hace parpadear la pantalla.
-- La barra de estado oculta ahora cede su espacio a la pantalla principal, sin franja negra en teléfonos con notch.
-- La navegación de tres botones es totalmente transparente en la pantalla principal.
-- Los títulos largos de ajustes ahora se ajustan en varias líneas en lugar de cortarse.
-- Animaciones más rápidas y redibujados más suaves.
-- El cajón pinta completo (dos rondas acotadas); el barrido de iconos con fecha corre en su propio hilo; los badges quedan arriba.
+- Fixed a crash when long-pressing apps in the drawer.
+- Changing a setting no longer makes the screen flicker.
+- A hidden status bar now gives its space to the home screen, with no black strip on phones with a notch.
+- Three-button navigation is fully transparent on the home screen.
+- Long settings titles wrap instead of being cut off.
+- Faster animations and smoother redraws.
+- The drawer paints fully (two bounded rounds); the icon sweep with a date runs on its own thread; badges sit on top.
 
-### Zephyr Lite 1.1.1 (código 15)
+### Zephyr Lite 1.1.1 (code 15)
 
-- El primer cuadro del cajón se pinta completo.
-- Sigue siendo la edición antigua: abre donde la moderna ya no se instala (Android mínimo 4.0).
+- The first drawer frame is painted fully.
+- Still the old edition: it opens where the modern one no longer installs (min. Android 4.0).
 
-### Zephyr Turbo 1.1.1 (código 14)
+### Zephyr Turbo 1.1.1 (code 14)
 
-- Mismas correcciones de render que la versión principal: la primera pantalla espera a sus iconos, y los escaneos de iconos corren fuera del hilo de decodificación.
-- El diálogo Acerca de ahora muestra el motor que realmente está corriendo: "Rust" cuando el núcleo Rust (`.so`) está activo, "Kotlin" si no. Es una verificación en tiempo de ejecución, no una etiqueta fija.
+- Same render fixes as the main build: the first screen waits for its icons, and icon scans run off the decode thread.
+- The About dialog now shows the engine that is actually running: "Rust" when the Rust core (`.so`) is active, "Kotlin" otherwise. It is a runtime check, not a fixed label.
 
-### No está en esta versión
+### Not in this release
 
-- **Caché permanente de iconos:** no aplicada. La caché de iconos sigue viviendo en `cacheDir` (`Icons.kt`), que Android puede limpiar cuando el almacenamiento se agota.
-- **Issue #1 (barra de navegación blanca en el cajón, tema día):** la barra de navegación es transparente en el código, pero la corrección no está confirmada en un teléfono. No se lista como corregida.
+- **Permanent icon cache:** not applied. The icon cache still lives in `cacheDir` (`Icons.kt`), which Android can clear when storage runs low.
+- **Issue #1 (white system navigation bar in the drawer, day theme):** the navigation bar is transparent in code, but the fix is not confirmed on a phone. Not listed as fixed.
